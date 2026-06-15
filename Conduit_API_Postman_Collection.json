@@ -1,0 +1,3805 @@
+{
+  "info": {
+    "_postman_id": "a3f72d75-182c-4c02-8d85-3589031193f3",
+    "name": "Conduit Fresh",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11435001",
+    "_collection_link": "https://go.postman.co/collection/11435001-a3f72d75-182c-4c02-8d85-3589031193f3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register - Valid User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\",\r\n        \"username\": \"{{username}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Existing Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"qa_silvia_01@test.com\",\r\n        \"password\": \"Test123!\",\r\n        \"username\": \"ProfileTest10\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Valid Credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var response = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"token\", response.user.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Wrong Password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"Test1!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"profile_test\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Empty Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Empty Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Special Characters in Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"@#$*\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Special Characters in Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"@#$%%\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Empty Email and Empty Password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"\",\r\n        \"password\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Existing Username",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\",\r\n        \"username\": \"SilviaQA01\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login - Wrong Email",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"ancaMisu@test.com\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Create Article",
+      "item": [
+        {
+          "name": "Create Article -Successful Creation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"Learn API Testing with Postman\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"Created from UI\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Missing Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"My API Training Articles\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"Created from UI\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlC1DKh5Pv1hXf7GMm2j6hAIfWD0zFEer",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"Another article\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"Created from UI\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Empty Title",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"Created from UI\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - With the Same Title",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"Learn API Testing with Postman\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"Created from UI\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Empty Body",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"I love Postman\",\r\n        \"description\": \"Learning APIs\",\r\n        \"body\": \"\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Create For Delete Test",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"This article is created only for delete tests\",\r\n    \"description\": \"Delete testing\",\r\n    \"body\": \"This article will be deleted\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Create For Get Single Article",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Get Single Article Test1\",\r\n    \"description\": \"Testing GET article\",\r\n    \"body\": \"Article created for GET testing\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Create For Comments Testing",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0rgp}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"This article is for comment testing\",\r\n        \"description\": \"Comments CRUD\",\r\n        \"body\": \"Created for Comment functionality\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Create For Favorite Test",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"article\": {\r\n        \"title\": \"This article is for favorites\",\r\n        \"description\": \"Article for Favorite tests\",\r\n        \"body\": \"Special created for favorite\",\r\n        \"tagList\": []\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Article - Create For Edit Test",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"This article is create only for edit tests\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Edit Article",
+      "item": [
+        {
+          "name": "Edit Article - Successful Edit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Test22 for editing the articles\",\r\n    \"description\": \"Edit tests\",\r\n    \"body\": \"Create from Postman\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/Create-For-Edit-Test23-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Create-For-Edit-Test23-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Create For Edit Test\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-create-only-for-edit-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-create-only-for-edit-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "5465765gfdt547gweretfdvertryrtg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Create For Edit Test\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-create-only-for-edit-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-create-only-for-edit-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Empty Title",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-create-only-for-edit-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-create-only-for-edit-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Empty body",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Create For Edit Test23\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-create-only-for-edit-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-create-only-for-edit-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Get Edited Article",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Test22-for-editing-the-articles-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Test22-for-editing-the-articles-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Create For Edit Test\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Article - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"article\": {\r\n    \"title\": \"Create For Edit Test\",\r\n    \"description\": \"Edit testing\",\r\n    \"body\": \"This article will be edited\",\r\n    \"tagList\": []\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/Create-For-Edit-Tests-5574354",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Create-For-Edit-Tests-5574354"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Delete Article",
+      "item": [
+        {
+          "name": "Delete Article - Successful Delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-only-for-delete-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-only-for-delete-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-only-for-delete-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-only-for-delete-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnhXf7GMm",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-only-for-delete-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-only-for-delete-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Invalid slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Create-For-Delete-Tests-5571554654",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Create-For-Delete-Tests-5571554654"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Get Deleted Article",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-only-for-delete-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-only-for-delete-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Article - Delete Same Article Again",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-only-for-delete-tests-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-only-for-delete-tests-55909"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get Single Article",
+      "item": [
+        {
+          "name": "Get Single Article - Success",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-Get-Single-Article-Test-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-Get-Single-Article-Test-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Article -Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-Get-Single-Article-Test-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-Get-Single-Article-Test-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Article - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Get-Single-Article-Test1-557156565",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Get-Single-Article-Test1-557156565"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Article - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fWeUdLlC1",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-Get-Single-Article-Test-55909",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-Get-Single-Article-Test-55909"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Article - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get Articles",
+      "item": [
+        {
+          "name": "Get Articles - Success",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlC1DKh5Pv1hXj6s",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 5",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 1",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 4",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 5 Offset 3",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=5&offset=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "offset",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit5&Offset100",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=5&offset=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "offset",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 500",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=500",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "500"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 0",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit -1",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=-1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit abc",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit5&Offset -1",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=5&offset=-1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "offset",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit5&Offset abc",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_19nm}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=5&offset=abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "offset",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit -2",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=-2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "-2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit -5",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=-5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "-5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Articles - Limit 100&Offset100",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles?limit=100&offset=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                },
+                {
+                  "key": "offset",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Add Comments - Succes",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"Postman Tool is so fineee and interesting\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"Postman is fineee!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlC1DKh5PvExs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"Postman is fineee!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - Empty Body",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"Postman is fineee!!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment -Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"Postman is fineeeee\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-5571565656/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-5571565656",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - Missing Body",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"comment\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments - Succes",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlC",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comments - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-5571657655/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-5571657655",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Comment - For Delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"comment\": {\r\n        \"body\": \"This is a comment to be deleted for several API tests\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciO5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlC1DKhI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/Article-for-comment-testing2-765ytyrtytuiuyuurt5571556656/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "Article-for-comment-testing2-765ytyrtytuiuyuurt5571556656",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Missing Comment ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Invalid Comment ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/546547567",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                "546547567"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Success",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Comment - Delete Same Comment Again",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-comment-testing-55715/comments/104332",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-comment-testing-55715",
+                "comments",
+                "104332"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Article Favorites",
+      "item": [
+        {
+          "name": "Article Favorite - Valid Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Article Favorite - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Article Favorite - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlC1hXf7GMs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Article Favorite - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Article Favorite - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/For-favorites-55715768768y65/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "For-favorites-55715768768y65",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Article Favorite -  Multiple Favorites by Same User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Delete Favorite",
+      "item": [
+        {
+          "name": "Delete Favorite - Delete Successful",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/For-favorites-55715/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "For-favorites-55715",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Favorite - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Favorite - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlf7xs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Favorite - Missing Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Favorite - Invalid Slug",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/For-favorites-55717678678765/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "For-favorites-55717678678765",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Favorite - Negative Favorites Count",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/articles/This-article-is-created-for-favorites-tests-55909/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "articles",
+                "This-article-is-created-for-favorites-tests-55909",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile Settings",
+      "item": [
+        {
+          "name": "Update Profile - Valid Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"AncaTest02\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"anca_test_02@test.com\",\r\n        \"password\": \"Test5678!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Missing Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjo1NTQ1MX0sImlhdCI6MTc4MTA4MzQyNiwiZXhwIjoxNzg2MjY3NDI2fQ.fYlCtnWeUdLlPv1hXf7Gxs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Empty Username",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Empty Email",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Invalid Email",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"email_invalid\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Empty Body",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Missing User Object",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Duplicate Email",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"qa_silvia_01@test.com\",\r\n        \"password\": \"Silvia123!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Login With Old Credentials",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Login With New Credentials",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"anca_test_02@test.com\",\r\n        \"password\": \"Test5678!\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Login With Invalid Email",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"email\": \"email_invalid\",\r\n        \"password\": \"{{password}}\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile - Empty password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user\": {\r\n        \"image\": \"\",\r\n        \"username\": \"{{username}}\",\r\n        \"bio\": \"I am Miruna C\",\r\n        \"email\": \"{{email}}\",\r\n        \"password\": \"\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Follow",
+      "item": [
+        {
+          "name": "Follow - Follow User Successful",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Follow User Without Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Follow User With Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "kjhiudsu98uihiuhfdshfuisyt8yre98yiudshfgsudtr78y8teyuifhuidhuf",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Follow Without User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles//follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Follow Invalid User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/invalidUser123/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "invalidUser123",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Unfollow User Successful",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Unfollow User Without Token",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Unfollow User With Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "hf89e8yuiewhriue8y4875y7uihdoifuerytretre",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/Artem%20Bondar/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "Artem%20Bondar",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Unfollow Without User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles//follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow - Unfollow Invalid User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profiles/invalidUser123/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profiles",
+                "invalidUser123",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_19nm",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0rgp",
+      "secret": true
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
