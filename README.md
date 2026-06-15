@@ -31,19 +31,19 @@ The goal was to understand how APIs work, how to write and organize requests in 
 
 Collection organized by feature, including positive and negative scenarios.
 
-![Postman Collection](Screenshots/postman-collection.png)
+![Postman Collection](postman-collection.png)
 
 ### Test Cases
 
 107 manually designed and executed test cases.
 
-![Test Cases](Screenshots/test-cases.png)
+![Test Cases](test-cases.png)
 
 ### Example Defect
 
 Sample bug report documenting a defect discovered during testing.
 
-![Bug Report](Screenshots/bug-report.png)
+![Bug Report](bug-report.png)
 
 ## Tools Used
 
